@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF ↔ Word Converter | Fast, Secure & Free Document Conversion</title>
+  <meta name="description" content="Convert PDF to Word and Word to PDF documents instantly. Free online tool with secure processing and high-quality results.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="logo">
+        <i class="fas fa-file-contract"></i>
+      </div>
+      <h1>PDF ↔ Word Converter</h1>
+      <p class="subtitle">Convert documents instantly with our free, secure online tool</p>
+      
+      <form id="convertForm" class="converter-form">
+        <div class="file-input-wrapper">
+          <!-- Mobile-friendly file input -->
+          <input type="file" id="fileInput" class="file-input" 
+                 accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                 required>
+          <label for="fileInput" class="file-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span class="file-label-text">Choose a file</span>
+            <span class="file-info">PDF or Word document (max 50MB)</span>
+          </label>
+        </div>
+        
+        <div class="conversion-type">
+          <div class="conversion-option active" data-value="pdf_to_word">
+            PDF to Word
+          </div>
+          <div class="conversion-option" data-value="word_to_pdf">
+            Word to PDF
+          </div>
+        </div>
+        
+        <input type="hidden" name="conversion_type" id="conversionType" value="pdf_to_word">
+        
+        <button type="submit" class="convert-btn" id="convertBtn">
+          <i class="fas fa-sync-alt"></i>
+          Convert Now
+        </button>
+      </form>
+      
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-header">
+          <span class="progress-label">Processing...</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-status" id="progressStatus">Initializing...</div>
+      </div>
+      
+      <div class="success-message" id="successMessage">
+        <p><i class="fas fa-check-circle"></i> Your file has been converted successfully!</p>
+        <a href="#" class="download-btn" id="downloadLink">
+          <i class="fas fa-download"></i>
+          Download Converted File
+        </a>
+      </div>
+      
+      <div class="error-message" id="errorMessage">
+        <p><i class="fas fa-exclamation-circle"></i> <span id="errorText">An error occurred</span></p>
+      </div>
+      
+      <div class="features">
+        <div class="feature">
+          <i class="fas fa-shield-alt"></i>
+          <span class="feature-text">Secure</span>
+        </div>
+        <div class="feature">
+          <i class="fas fa-bolt"></i>
+          <span class="feature-text">Fast</span>
+        </div>
+        <div class="feature">
+          <i class="fas fa-infinity"></i>
+          <span class="feature-text">Free</span>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>© 2023 Document Converter Pro. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
